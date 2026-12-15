@@ -25,7 +25,7 @@ gem 'grape', grape_spec
 gem 'grape-swagger', grape_swagger_spec
 
 # grape < 2.1 calls Mustermann::Pattern#named_captures, which mustermann 4 removed.
-# The CI matrix sets PIN_MUSTERMANN for the grape ~> 2.0.0 rows.
+# Set PIN_MUSTERMANN=true whenever you test grape ~> 2.0.0 (CI does this automatically).
 gem 'mustermann', '< 4' if ENV['PIN_MUSTERMANN'] == 'true'
 
 # activesupport 7.1, the last release for Ruby 3.0, passes quirks_mode to JSON.generate, which json 3 removed.

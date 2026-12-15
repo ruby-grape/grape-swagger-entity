@@ -81,6 +81,7 @@ describe '#93 non-array entity references with sibling properties' do
       'description' => 'Described',
       'x-nullable' => true
     )
+    expect(properties['described_nullable'].keys.last).to eq('allOf')
   end
 
   it 'leaves array references unwrapped since items already allow siblings' do
@@ -102,8 +103,10 @@ describe '#93 non-array entity references with sibling properties' do
       JSON.parse(last_response.body)['definitions']['RefSiblingsDescribedDiscriminator']
     end
 
+    # Fixture is not a valid Swagger discriminator (it should be a string); it only exercises the wrapping.
     # grape-swagger removes the internal :documentation marker; it must not leak next to the allOf.
-    it 'wraps the $ref and leaves no internal marker behind' do
+    it 'wraps the $ref, leaves no internal marker behind and still detects the discriminator' do
+      expect(definition['discriminator']).to eq('kind')
       expect(properties['kind']).to eq(
         'allOf' => [{ '$ref' => '#/definitions/RefSiblingsChild' }],
         'description' => 'Kind'

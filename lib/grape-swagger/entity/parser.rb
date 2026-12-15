@@ -6,6 +6,7 @@ module GrapeSwagger
       # Keys of an entity reference that are not siblings of its $ref: :documentation carries
       # is_discriminator to grape-swagger, which removes it.
       NON_SIBLING_KEYS = ['$ref', :documentation].freeze
+      private_constant :NON_SIBLING_KEYS
 
       attr_reader :model, :endpoint, :attribute_parser
 

@@ -27,27 +27,23 @@ jobs:
     strategy:
       matrix:
         include:
-          # Ruby 3.1 combinations
+          # Ruby 3.0 combinations
           - ruby: '3.0'
             grape: '~> 2.0.0'
-            pin_mustermann: 'true'
             grape_swagger: '~> 2.0.3'
             grape_entity: '~> 1.0.1'
           - ruby: '3.0'
             grape: '~> 2.0.0'
-            pin_mustermann: 'true'
             grape_swagger: '~> 2.1.1'
             grape_entity: 'head'
 
           # Ruby 3.4 combinations
           - ruby: '3.4'
             grape: '~> 2.0.0'
-            pin_mustermann: 'true'
             grape_swagger: '~> 2.0.3'
             grape_entity: '~> 1.0.1'
           - ruby: '3.4'
             grape: '~> 2.0.0'
-            pin_mustermann: 'true'
             grape_swagger: '~> 2.0.3'
             grape_entity: 'head'
           - ruby: '3.4'
@@ -70,12 +66,10 @@ jobs:
           # Ruby head combinations
           - ruby: 'head'
             grape: '~> 2.0.0'
-            pin_mustermann: 'true'
             grape_swagger: '~> 2.0.3'
             grape_entity: '~> 1.0.1'
           - ruby: 'head'
             grape: '~> 2.0.0'
-            pin_mustermann: 'true'
             grape_swagger: '~> 2.0.3'
             grape_entity: 'head'
           - ruby: 'head'
@@ -101,7 +95,7 @@ jobs:
       GRAPE_VERSION: ${{ matrix.grape }}
       GRAPE_SWAGGER_VERSION: ${{ matrix.grape_swagger }}
       GRAPE_ENTITY_VERSION: ${{ matrix.grape_entity }}
-      PIN_MUSTERMANN: ${{ matrix.pin_mustermann }}
+      PIN_MUSTERMANN: ${{ startsWith(matrix.grape, '~> 2.0') }}
 
     steps:
     - uses: actions/checkout@v4

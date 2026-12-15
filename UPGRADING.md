@@ -33,8 +33,8 @@ For example, OpenAPI 3.0 only applies `nullable` when `type` is in the same sche
 
 Entity references with no sibling properties still render as a bare `$ref`.
 
-Within the wrapped property, `allOf` is now the last key rather than the first. JSON consumers are
-not affected, but a text comparison of the raw output (for example a snapshot test) will show the change.
+For references that 0.7.1 already wrapped (those with `desc` or `read_only`), `allOf` is now the last key
+rather than the first. JSON consumers are not affected, but a text comparison of the raw output (for example a snapshot test) will show the change.
 
 **Action Required:**
 If you have code or tests that parse the raw Swagger/OpenAPI output and expect
