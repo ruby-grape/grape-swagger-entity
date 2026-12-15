@@ -27,7 +27,7 @@ jobs:
     strategy:
       matrix:
         include:
-          # Ruby 3.1 combinations
+          # Ruby 3.0 combinations
           - ruby: '3.0'
             grape: '~> 2.0.0'
             grape_swagger: '~> 2.0.3'
@@ -95,6 +95,7 @@ jobs:
       GRAPE_VERSION: ${{ matrix.grape }}
       GRAPE_SWAGGER_VERSION: ${{ matrix.grape_swagger }}
       GRAPE_ENTITY_VERSION: ${{ matrix.grape_entity }}
+      PIN_MUSTERMANN: ${{ startsWith(matrix.grape, '~> 2.0') }}
 
     steps:
     - uses: actions/checkout@v4

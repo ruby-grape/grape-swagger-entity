@@ -57,7 +57,7 @@ end
 Environment variables control dependency versions:
 
 ```bash
-GRAPE_VERSION=2.0.0 bundle update grape
+PIN_MUSTERMANN=true GRAPE_VERSION=2.0.0 bundle update grape
 GRAPE_SWAGGER_VERSION=HEAD bundle update grape-swagger
 GRAPE_ENTITY_VERSION=1.0.1 bundle update grape-entity
 ```

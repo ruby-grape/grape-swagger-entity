@@ -9,6 +9,7 @@
 
 * [#93](https://github.com/ruby-grape/grape-swagger-entity/pull/93): Wrap non-array entity references in `allOf` whenever they have sibling properties, such as `x-nullable` (see [UPGRADING](UPGRADING.md)) - [@olivier-thatch](https://github.com/olivier-thatch).
 * [#95](https://github.com/ruby-grape/grape-swagger-entity/pull/95): Package only runtime files in the gem - [@corsonknowles](https://github.com/corsonknowles).
+* [#94](https://github.com/ruby-grape/grape-swagger-entity/pull/94): Follow up on #93: pin `mustermann` from the CI matrix, document the `allOf` key order, cover `default` and discriminator descriptions - [@numbata](https://github.com/numbata).
 * Your contribution here.
 
 ### 0.7.1 (2026/01/28)
